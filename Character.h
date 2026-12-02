@@ -4,7 +4,19 @@
 #include "Matrix4x4Function.h"
 #include "Vector3Function.h"
 #include "WorldTransformFunction.h"
+#include "MapChipField.h"
+#include <random>
+#include <cmath>
 
+// 角
+enum Corner {
+	kRightBottom, // 右下
+	kLeftBottom,  // 左下
+	kRightTop,    // 右上
+	kLeftTop,     // 左上
+
+	kNumCorner // 要素数
+};
 
 class Character {
 public:
@@ -33,7 +45,25 @@ public:
 		worldPos.z = worldTransform_.matWorld_.m[3][2];
 		return worldPos;
 	};
-	// virtual void SetMapChipField(MapChipField* mapChipField) { mapChipField_ = mapChipField; }
+
+	// マップ衝突
+	virtual KamataEngine::Vector3 CornerPosition(const KamataEngine::Vector3& center, Corner corner) {
+		KamataEngine::Vector3 offsetTable[kNumCorner] = {
+		    {+kWidth_ / 2.0f, -kHeight_ / 2.0f, 0}, // kRightBottom(右下)
+		    {-kWidth_ / 2.0f, -kHeight_ / 2.0f, 0}, // kLeftBottom(左下)
+		    {+kWidth_ / 2.0f, +kHeight_ / 2.0f, 0}, // kRightTop(右上)
+		    {-kWidth_ / 2.0f, +kHeight_ / 2.0f, 0}  // kLeftTop(左上)
+		};
+		KamataEngine::Vector3 result;
+
+		result.x = center.x + offsetTable[static_cast<uint32_t>(corner)].x;
+		result.y = center.y + offsetTable[static_cast<uint32_t>(corner)].y;
+		result.z = center.z + offsetTable[static_cast<uint32_t>(corner)].z;
+
+		return result;
+	};
+
+	virtual void SetMapChipField(MapChipField* mapChipField) { mapChipField_ = mapChipField; }
 	virtual bool GetIsDead() const { return isDead_; }
 
 protected:
@@ -41,7 +71,7 @@ protected:
 	Vector3Function vector3F_;
 	WorldTransformFunction worldTransformF_;
 	AABBFunction aabbF_;
-	// MapChipField* mapChipField_ = nullptr;
+    MapChipField* mapChipField_;
 	KamataEngine::Model* model_;
 	KamataEngine::Camera* camera_;
 	KamataEngine::WorldTransform worldTransform_;
@@ -53,8 +83,8 @@ protected:
 	uint32_t ATK_;
 	uint32_t DEF_;
 	bool isAttack_ = false;
-	float width_;
-	float height_;
+	float kWidth_;
+	float kHeight_;
 	static inline const float kBlank = 0.01f;
 	uint32_t kDeathAnimationTimer_;
 	uint32_t kDeathAnimationDuration_;

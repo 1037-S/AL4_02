@@ -26,7 +26,7 @@ void NormalEnemy::Initialize(KamataEngine::Model* model, KamataEngine::Camera* c
 }
 
 void NormalEnemy::Update() {
-	if (target_) {
+	if (target_ && cameraController_ && cameraController_->IsInsideScreen(worldTransform_.translation_, matrix4x4F_.Multiply(cameraController_->GetCamera().matView, cameraController_->GetCamera().matProjection))) {
 		// 1. プレイヤーと自身の座標を取得（XZ平面で計算）
 		const Vector3& playerPos = target_->GetWorldTransform().translation_;
 		Vector3& enemyPos = worldTransform_.translation_;
@@ -50,6 +50,8 @@ void NormalEnemy::Update() {
 			worldTransform_.rotation_.y = std::atan2(dirX, dirZ);
 		}
 	}
+
+
 	worldTransformF_.WorldTransformUpdate(worldTransform_);
 }
 

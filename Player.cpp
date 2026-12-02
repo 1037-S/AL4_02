@@ -54,8 +54,8 @@ void Player::Initialize(KamataEngine::Model* model, KamataEngine::Camera* camera
 	worldTransform_.translation_ = position;
 
 	moveSpeed_ = kMoveSpeed_;
-	width_ = kWidth;
-	height_ = kHeight;
+	kWidth_ = kWidth;
+	kHeight_ = kHeight;
 	MAXHP_ = 100;
 	HP_ = MAXHP_;
 	ATK_ = 10;

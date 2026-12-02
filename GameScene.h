@@ -9,10 +9,20 @@
 #include "Skydome.h"
 #include "CameraController.h"
 #include <vector>
+#include <random>
+
+
+class MapChipField;
 
 class GameScene {
 public:
 	~GameScene();
+
+	// すべての当たり判定
+	void CheckAllCollitions();
+
+	// 表示ブロック
+	void GenerateFieldObjects();
 
 	// プレイフェーズの処理
 	void PlayPhase();
@@ -33,6 +43,8 @@ private:
 	WorldTransformFunction worldTransformF_;
 	AABBFunction aabb_;
 
+	MapChipField* mapChipField_;
+
 	
 	// ワールドトランスフォーム
 	KamataEngine::WorldTransform worldTransform_;
@@ -46,6 +58,7 @@ private:
 
 	// 敵キャラ
 	NormalEnemy* enemy_ = nullptr;
+	std::vector<NormalEnemy*> enemies_;
 	KamataEngine::Model* enemyModel_ = nullptr;
 
 	// カメラコントローラー
@@ -58,4 +71,7 @@ private:
 
 		// テクスチャハンドル
 	uint32_t textureHandle_ = 0;
+	std::mt19937 randomEngine_;
+	int spawnTimer_ = 0;
+	static inline const int kSpawnInterval = 60; 
 };

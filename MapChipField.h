@@ -71,6 +71,6 @@ private:
 	static inline const float kBloakHeight_ = 1.0f;
 
 	// ブロックの個数
-	static inline  uint32_t kNumBlockVirtical_ = 500;
-	static inline  uint32_t kNumBlockHorizontal_ = 500;
+	static inline  uint32_t kNumBlockVirtical_ = 50;
+	static inline  uint32_t kNumBlockHorizontal_ = 50;
 };

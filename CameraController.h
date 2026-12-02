@@ -1,6 +1,8 @@
 #pragma once
 #include "KamataEngine.h"
 #include "LerpFunction.h"
+#include "Matrix4x4Function.h"
+#include "WorldTransformFunction.h"
 #include <numbers>
 
 class Player;
@@ -12,12 +14,17 @@ public:
 	void Reset();
 
 	void SetTarget(Player* target) { target_ = target; }
-
+	bool IsInsideScreen(
+		const KamataEngine::Vector3& position,
+		const KamataEngine::Matrix4x4& viewProjection
+	);
 
 	const KamataEngine::Camera& GetCamera() const { return camera_; }
 	KamataEngine::Camera* GetCameraPtr() { return &camera_; }
 
 private:
+	Matrix4x4Function matrix4x4_;
+	WorldTransformFunction worldTransformF_;
 	LerpFunction lerpF_;
 	KamataEngine::Camera camera_ ;
 	Player* target_ = nullptr;

@@ -9,10 +9,25 @@
 #include <algorithm>
 
 
+// 前方宣言
+class MapChipField;
+
+// マップとの当たり判定情報
+struct CollisionMapInfo {
+	bool landingFlag = false;       // 着地フラグ
+	//bool cellCollisionFlag = false; // 天井衝突フラグ
+	bool widthWallHit = false;      // 横壁衝突フラグ
+	bool heightWallHit = false;     // 縦壁衝突フラグ
+	KamataEngine::Vector3 moveAmo;  // 移動量
+};
+
 class Player : public Character {
 public:
 	// 移動入力
 	void PlayerMoveInput();		
+
+	// マップ衝突
+	//KamataEngine::Vector3 CornerPosition(const KamataEngine::Vector3& center, Corner corner);
 
 	// ワールド座標を取得
 	
@@ -33,4 +48,10 @@ private:
 	static inline const float kHeight = 0.8f;
 
 	static inline const float kBlank = 0.01f;
+
+	std::random_device seedGen_;
+	std::mt19937 randomEngine_{seedGen_()};
+
+	std::uniform_real_distribution<float> dist_{10.0f, 20.0f};
+	float radius_ = dist_(randomEngine_);
 };
