@@ -99,9 +99,6 @@
     <ClCompile Include="CameraController.cpp">
       <Filter>カメラ</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\TD2\TD2_02\KamataEngine20260409\DirectXGame\AABBFunction.cpp">
-      <Filter>数学関数\AABB</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\..\TD2\TD2_02\KamataEngine20260409\DirectXGame\Matrix4x4Function.cpp">
       <Filter>数学関数\Matrix4x4</Filter>
     </ClCompile>
@@ -134,6 +131,21 @@
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>ソース ファイル\プレイヤー</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>ソース ファイル\プレイヤー\武器</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\TD2\TD2_02\KamataEngine20260409\DirectXGame\AABBFunction.cpp">
+      <Filter>ヘッダー ファイル\プレイヤー</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneChange.cpp">
+      <Filter>シーン</Filter>
+    </ClCompile>
+    <ClCompile Include="TitleScene.cpp">
+      <Filter>シーン\タイトル</Filter>
+    </ClCompile>
+    <ClCompile Include="Fade.cpp">
+      <Filter>シーン</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -239,6 +251,18 @@
     </ClInclude>
     <ClInclude Include="Weapon.h">
       <Filter>継承用</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>ヘッダー ファイル\プレイヤー\武器</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneChange.h">
+      <Filter>シーン</Filter>
+    </ClInclude>
+    <ClInclude Include="TitleScene.h">
+      <Filter>シーン\タイトル</Filter>
+    </ClInclude>
+    <ClInclude Include="Fade.h">
+      <Filter>シーン</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

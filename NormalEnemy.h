@@ -9,6 +9,7 @@ public:
 	void Update()override;
 	void Draw()override;
 
+	void TakeDamage(uint32_t damage) override;
 	
 
 private:

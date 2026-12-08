@@ -3,7 +3,7 @@
 class Skydome {
 public:
 	// Skydome();
-	~Skydome();
+	//~Skydome();
 
 	void Initialize(KamataEngine::Model* model, KamataEngine::Camera* camera);
 	

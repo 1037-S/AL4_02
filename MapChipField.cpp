@@ -115,6 +115,15 @@ void MapChipField::LoadMapChipCsv(const std::string& filePath) {
 IndexSet MapChipField::GetMapchipIndexSetByPosition(const Vector3& position) {
 	IndexSet indexSet = {};
 
+	float rawX = (position.x + kBloakWidth_ / 2.0f) / kBloakWidth_;
+	float rawZ = (position.z + kBloakHeight_ / 2.0f) / kBloakHeight_;
+
+	if (rawX < 0.0f || rawZ < 0.0f) {
+		indexSet.xIndex = kNumBlockHorizontal_;
+		indexSet.zIndex = kNumBlockVirtical_;
+		return indexSet;
+	}
+
 	indexSet.xIndex = static_cast<uint32_t>((position.x + kBloakWidth_ / 2) / kBloakWidth_);
 	uint32_t inversZIndex = static_cast<uint32_t>((position.z + kBloakHeight_ / 2) / kBloakHeight_);
 	indexSet.zIndex = kNumBlockVirtical_ - 1 - inversZIndex;

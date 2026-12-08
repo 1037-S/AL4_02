@@ -20,12 +20,12 @@ public:
 		std::mt19937& randomEngine);
 
 	virtual void SetCameraController( CameraController* cameraController) { cameraController_ = cameraController; }
-	virtual KamataEngine::Vector3 GetPosition() { return worldTransform_.translation_; }
+	
 
 protected:
 	 CameraController* cameraController_ = nullptr;
 	Player* target_ = nullptr;
 	Vector2Function Vector2F_;
-
+	
 
 };

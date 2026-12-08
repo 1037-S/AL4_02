@@ -28,7 +28,7 @@ Vector3 Enemy::GenerateSpawnPosition(const KamataEngine::Vector3& playerPos, std
 	};
 }
 
-std::optional<KamataEngine::Vector3> Enemy::FindSpawnPosition(const KamataEngine::Vector3& playerPos, const KamataEngine::Matrix4x4& viewProjection, std::mt19937& randomEngine) {
+std::optional<Vector3> Enemy::FindSpawnPosition(const KamataEngine::Vector3& playerPos, const KamataEngine::Matrix4x4& viewProjection, std::mt19937& randomEngine) {
 	constexpr float pi = 3.1415926535f;
 	constexpr float minRadius = 20.0f;
 	constexpr float maxRadius = 40.0f;
