@@ -9,7 +9,7 @@ using namespace KamataEngine;
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 	// エンジンの初期化
-	Initialize(L"LE2C_03_イトイ_シュウト_見下ろしアクション(仮)");
+	Initialize(L"LE2C_03_イトイ_シュウト_ShootSurvival");
 
 	// DirectXCommonインスタンスの取得
 	DirectXCommon* dxCommon = DirectXCommon::GetInstance();
